@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171522">
+
+<title>To Elle, With Love</title>
+
+<!-- =========================================
+     GOOGLE FONTS
+========================================= -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+<style>
+
+/* =========================================
+   GENERAL SETTINGS
+========================================= */
+
+:root {
+  --ink: #342d38;
+  --gold: #98733d;
+  --button-bg: rgba(255, 247, 224, 0.95);
+  --button-text: #78562d;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+}
+
+
+/* =========================================
+   BODY & BACKGROUND
+========================================= */
+
+body {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+
+  background-color: #171522;
+  color: var(--ink);
+
+  -webkit-font-smoothing: antialiased;
+}
+
+/* FULL SCREEN BACKGROUND IMAGE */
+
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+
+  background-image: url("bg1.png");
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+
+  pointer-events: none;
+}
+
+
+/* =========================================
+   CENTERED LETTER CONTAINER
+========================================= */
+
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding:
+    max(18px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(18px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+}
+
+
+/* =========================================
+   LETTER SETTINGS
+========================================= */
+
+.letter {
+  width: min(100%, 590px);
+
+  height: 88vh;
+  height: 88dvh;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+
+  /* HIDE SCROLLBAR */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  padding:
+    clamp(27px, 6vw, 48px)
+    clamp(23px, 6vw, 52px);
+
+  /* TRANSPARENT BACKGROUND */
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+
+  text-align: left;
+  scroll-behavior: smooth;
+
+  /* =====================================
+     CHANGE LETTER FONT HERE
+     Current font: Dancing Script
+  ===================================== */
+
+  font-family: 'Dancing Script', cursive;
+}
+
+.letter::-webkit-scrollbar {
+  display: none;
+}
+
+
+/* =========================================
+   LETTER PARAGRAPHS
+========================================= */
+
+.letter p {
+  margin: 0 0 1.12em;
+
+  font-family: 'Dancing Script', cursive;
+
+  font-size: clamp(21px, 5.5vw, 25px);
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+
+  color: var(--ink);
+}
+
+/* SALUTATION */
+
+.salutation {
+  font-weight: 700;
+  margin-bottom: 1.5em !important;
+}
+
+/* CLOSING */
+
+.closing {
+  margin-top: 1.7em !important;
+  margin-bottom: .35em !important;
+}
+
+
+/* =========================================
+   IPHONE / MOBILE OPTIMIZATION
+========================================= */
+
+@media (max-width: 430px) {
+
+  .stage {
+    padding:
+      max(13px, env(safe-area-inset-top))
+      max(13px, env(safe-area-inset-right))
+      max(13px, env(safe-area-inset-bottom))
+      max(13px, env(safe-area-inset-left));
+  }
+
+  .letter {
+    width: 100%;
+
+    height: 90vh;
+    height: 90dvh;
+
+    padding: 27px 23px 32px;
+  }
+
+  .letter p {
+    font-size: 23px;
+    line-height: 1.48;
+  }
+
+}
+
+
+/* =========================================
+   SHORT SCREEN OPTIMIZATION
+========================================= */
+
+@media (max-height: 650px) {
+
+  .letter {
+    height: 92vh;
+    height: 92dvh;
+
+    padding-top: 22px;
+    padding-bottom: 24px;
+  }
+
+  .letter p {
+    line-height: 1.4;
+  }
+
+}
+
+
+/* CONTINUE BUTTON: placed after the letter, visible at the end of scrolling */
+
+.next-page-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: clamp(42px, 9vh, 76px) auto 18px;
+}
+
+.next-page-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.next-page-button img {
+  display: block;
+  width: clamp(125px, 38vw, 175px);
+  height: auto;
+  object-fit: contain;
+}
+
+.next-page-button:active img {
+  transform: scale(0.96);
+}
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     BACKGROUND IMAGE
+========================================= -->
+
+<div class="background" aria-hidden="true"></div>
+
+
+<!-- =========================================
+     LETTER CONTENT
+========================================= -->
+
+<main class="stage">
+
+<article class="letter" aria-label="A letter to Elle">
+
+  <p class="salutation">
+    Happy 11th Monthsary to us, baby ♡
+  </p>
+
+  <p>
+    It's crazy to think na we're already 11 months into this. One more month na lang, and we'll finally be celebrating our first year together. You know sometimes, naiisip ko pa rin kung how everything started. Parang kailan lang, we were just getting to know each other. I still remember how chaotic our very first interaction was. Who would've thought na that interaction would eventually lead us here?
+  </p>
+
+  <p>
+    I guess one thing that really amazes me is how, out of all the people we could've met, somehow, it was you. Ang daming possibilities, and yet we somehow crossed paths, kahit ang layo natin sa isa't isa. I never really expected that I'd find someone like you, let alone build something this special with you. Pero ayun, here we are, and I'm genuinely happy that things turned out this way.
+  </p>
+
+  <p>
+    These past 11 months have given me so many little things to look forward to. Our calls, playing games, watching together, eating together kahit through our screens lang, and just, everything with you. I love hearing about your day, listening to whatever you feel like sharing, and even just having you around while we're both busy doing our own things. Ang saya lang na I get to share these little parts of my day with you. Hindi naman kailangang laging may ginagawa tayo or something exciting happening. I just genuinely enjoy your company.
+  </p>
+
+  <p>
+    And baby, I hope you know na I'm still very much head over heels for you. I know I've said this before, but I really do mean it. The more I get to know you, the more I find myself appreciating all the little things about you. Kahit 11 months na tayo, I still get excited over the simplest things, and there's still so much about you that I want to discover. I don't think I'll ever get tired of getting to know you, honestly.
+  </p>
+
+  <p>
+    Minsan naiisip ko rin how everything worked out the way it did. We didn't really know where things would go when we first started talking, but somehow, we ended up becoming such a big part of each other's lives. And I think the timing of it all is something I'll always appreciate. You came into my life when I least expected it, and looking back, I wouldn't have wanted things to happen any differently. It's funny how someone you initially just happen to meet can eventually become the person you look forward to spending your days with.
+  </p>
+
+  <p>
+    And there's still so much waiting for us, baby. Our first anniversary is just around the corner, and marami pa tayong hindi nagagawa together. I'm excited for the day na our calls turn into actual dates, na we get to eat at the same table, go on little adventures, and make memories that we won't have to experience through a screen. Ang dami ko pang gustong gawin kasama ka, and I hope we get to experience all those things in time.
+  </p>
+
+  <p>
+    Grabe, baby, 11 months na tayo. I'm really happy that I get to celebrate this little milestone with you. Thank you for being part of my life, for sharing your time with me, and for letting me be part of yours. I might not always find the right words to express it, but I really do appreciate having you around.
+  </p>
+
+  <p>
+    And if I could go back to the beginning, knowing everything I know now, I'd still want to take that same chance. I'd still want to have that first conversation with you, get to know you, and see where things would take us. Out of all the ways things could've turned out, I'm glad they led me to you. Ikaw pa rin naman ang pipiliin ko, baby.
+  </p>
+
+  <p>
+    I love you so much, langga. Happy 11th monthsary to us! One more month until our first year, I hope more and more and more monthsaries and anniversaries are yet to come. Here's to us, baby. ♡
+  </p>
+  <div class="next-page-wrap">
+    <a class="next-page-button" href="index2.html" aria-label="Continue">
+      <img src="button.png" alt="Continue">
+    </a>
+  </div>
+
+</article>
+
+</main>
+
+
+
+
+</body>
+</html>
